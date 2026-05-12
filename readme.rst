@@ -1,71 +1,289 @@
-###################
-What is CodeIgniter
-###################
 
-CodeIgniter is an Application Development Framework - a toolkit - for people
-who build web sites using PHP. Its goal is to enable you to develop projects
-much faster than you could if you were writing code from scratch, by providing
-a rich set of libraries for commonly needed tasks, as well as a simple
-interface and logical structure to access these libraries. CodeIgniter lets
-you creatively focus on your project by minimizing the amount of code needed
-for a given task.
+# Booking Lapangan CI3
 
-*******************
-Release Information
-*******************
+Aplikasi booking lapangan berbasis PHP menggunakan CodeIgniter 3 (CI3). Project ini dibuat untuk mempelajari implementasi framework CodeIgniter 3 dengan konsep MVC (Model View Controller), autentikasi, pengelolaan data booking, dan manajemen dashboard.
 
-This repo contains in-development code for future releases. To download the
-latest stable release please visit the `CodeIgniter Downloads
-<https://codeigniter.com/download>`_ page.
+---
 
-**************************
-Changelog and New Features
-**************************
+# Teknologi yang Digunakan
 
-You can find a list of all changes for each release in the `user
-guide change log <https://github.com/bcit-ci/CodeIgniter/blob/develop/user_guide_src/source/changelog.rst>`_.
+* PHP
+* CodeIgniter 3
+* MySQL / MariaDB
+* Bootstrap
+* HTML, CSS, JavaScript
+* XAMPP / Laragon / MAMP
 
-*******************
-Server Requirements
-*******************
+---
 
-PHP version 5.6 or newer is recommended.
+# Tentang CodeIgniter 3
 
-It should work on 5.3.7 as well, but we strongly advise you NOT to run
-such old versions of PHP, because of potential security and performance
-issues, as well as missing features.
+CodeIgniter 3 adalah framework PHP ringan yang menggunakan pola MVC (Model View Controller).
 
-************
-Installation
-************
+Keunggulan CI3:
 
-Please see the `installation section <https://codeigniter.com/userguide3/installation/index.html>`_
-of the CodeIgniter User Guide.
+* Ringan dan cepat
+* Mudah dipelajari
+* Struktur sederhana
+* Cocok untuk CRUD dan sistem informasi
+* Stabil untuk project skala kecil hingga menengah
+* Mudah dijalankan di shared hosting
 
-*******
-License
-*******
+---
 
-Please see the `license
-agreement <https://github.com/bcit-ci/CodeIgniter/blob/develop/user_guide_src/source/license.rst>`_.
+# Konsep MVC di CI3
 
-*********
-Resources
-*********
+## 1. Model
 
--  `User Guide <https://codeigniter.com/docs>`_
--  `Contributing Guide <https://github.com/bcit-ci/CodeIgniter/blob/develop/contributing.md>`_
--  `Language File Translations <https://github.com/bcit-ci/codeigniter3-translations>`_
--  `Community Forums <http://forum.codeigniter.com/>`_
--  `Community Wiki <https://github.com/bcit-ci/CodeIgniter/wiki>`_
--  `Community Slack Channel <https://codeigniterchat.slack.com>`_
+Model digunakan untuk mengelola data dan query database.
 
-Report security issues to our `Security Panel <mailto:security@codeigniter.com>`_
-or via our `page on HackerOne <https://hackerone.com/codeigniter>`_, thank you.
+Contoh:
 
-***************
-Acknowledgement
-***************
+```php
+class Booking_model extends CI_Model {
 
-The CodeIgniter team would like to thank EllisLab, all the
-contributors to the CodeIgniter project and you, the CodeIgniter user.
+    public function getData() {
+        return $this->db->get('booking')->result();
+    }
+}
+```
+
+---
+
+## 2. View
+
+View digunakan untuk menampilkan tampilan ke user.
+
+Contoh:
+
+```php
+<h1>Data Booking</h1>
+```
+
+---
+
+## 3. Controller
+
+Controller menjadi penghubung antara Model dan View.
+
+Contoh:
+
+```php
+class Booking extends CI_Controller {
+
+    public function index() {
+
+        $this->load->model('Booking_model');
+
+        $data['booking'] = $this->Booking_model->getData();
+
+        $this->load->view('booking_view', $data);
+    }
+}
+```
+
+---
+
+# Struktur Folder Project
+
+```bash
+application/
+│
+├── controllers/     # Logic controller
+├── models/          # Query database
+├── views/           # Tampilan
+├── config/          # Konfigurasi aplikasi
+├── libraries/       # Library tambahan
+├── helpers/         # Helper custom
+│
+system/              # Core CodeIgniter
+assets/              # CSS, JS, gambar
+index.php            # Entry point aplikasi
+```
+
+---
+
+# Fitur Project
+
+* Login dan Logout
+* Dashboard admin
+* Booking lapangan
+* Riwayat booking
+* Manajemen data
+* Session login
+* Validasi form
+* CRUD data
+
+---
+
+# Cara Menjalankan Project
+
+## 1. Clone Repository
+
+```bash
+git clone https://github.com/USERNAME/NAMA-REPO.git
+```
+
+---
+
+## 2. Pindahkan Project
+
+Pindahkan folder project ke:
+
+### XAMPP
+
+```bash
+htdocs/
+```
+
+### Laragon
+
+```bash
+www/
+```
+
+---
+
+## 3. Buat Database
+
+Buka:
+
+```text
+http://localhost/phpmyadmin
+```
+
+Lalu:
+
+* Buat database baru
+* Import file SQL jika tersedia
+
+---
+
+## 4. Atur Koneksi Database
+
+Buka file:
+
+```bash
+application/config/database.php
+```
+
+Ubah konfigurasi:
+
+```php
+$db['default'] = array(
+    'hostname' => 'localhost',
+    'username' => 'root',
+    'password' => '',
+    'database' => 'nama_database',
+    'dbdriver' => 'mysqli',
+);
+```
+
+---
+
+## 5. Atur Base URL
+
+Buka file:
+
+```bash
+application/config/config.php
+```
+
+Ubah:
+
+```php
+$config['base_url'] = 'http://localhost/apk_boking.lapangan/';
+```
+
+---
+
+## 6. Jalankan Project
+
+Aktifkan:
+
+* Apache
+* MySQL
+
+Lalu buka browser:
+
+```text
+http://localhost/apk_boking.lapangan/
+```
+
+---
+
+# Cara Menjalankan Menggunakan PHP Built-in Server
+
+Alternatif tanpa XAMPP:
+
+```bash
+php -S localhost:8000
+```
+
+Lalu buka:
+
+```text
+http://localhost:8000
+```
+
+---
+
+# Perintah Git Dasar
+
+## Menambahkan perubahan
+
+```bash
+git add .
+```
+
+## Commit perubahan
+
+```bash
+git commit -m "update project"
+```
+
+## Push ke GitHub
+
+```bash
+git push
+```
+
+---
+
+# Struktur Branch Git
+
+```bash
+main
+```
+
+Gunakan branch terpisah jika ingin mengembangkan fitur baru.
+
+Contoh:
+
+```bash
+git checkout -b fitur-login
+```
+
+---
+
+# Screenshot
+
+Tambahkan screenshot project di sini.
+
+Contoh:
+
+```md
+![Dashboard](assets/img/dashboard.png)
+```
+
+---
+
+# Catatan
+
+Project ini dibuat untuk pembelajaran dan pengembangan aplikasi booking menggunakan framework CodeIgniter 3.
+
+---
+
+# Author
+
+Developer: bg ipal
